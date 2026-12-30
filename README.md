@@ -5,6 +5,7 @@ R&D (2026-12-29) for a Chrome + Edge extension for people who keep 200+ tabs ope
 ## Decisions (owner, 2026-12-29)
 - Free on Chrome, Edge and every Chromium browser.
 - The optional helper app for exact memory asks permission on Windows, macOS and Linux.
+- Heavy tab clean-up: each site type gets a memory cap per tab (entertainment and social 1 GB). When one tab goes over, an overlay on that tab asks Refresh (frees most, keeps your place) / Sleep / Close (kept in Backups). In the background it's a corner toast instead. It never shows during calls, typing or full-screen video. There is also an on-demand "Clean tab memory" list in the popup.
 - First-run journey design (clickable): https://claude.ai/artifact/RPjhFqCFSrT1XoAUdBWabr. Build starts after the owner reviews it.
 
 Details and links:
