@@ -2,6 +2,11 @@
 
 R&D (2026-12-29) for a Chrome + Edge extension for people who keep 200+ tabs open and can't close them for fear of losing them. Goal: keep the browser under a RAM limit the user sets, show which tabs cost the most, warn about heavy tabs that aren't being used, suspend them, and never lose a tab.
 
+## Decisions (owner, 2026-12-29)
+- Free on Chrome, Edge and every Chromium browser.
+- The optional helper app for exact memory asks permission on Windows, macOS and Linux.
+- First-run journey design (clickable): https://claude.ai/artifact/RPjhFqCFSrT1XoAUdBWabr. Build starts after the owner reviews it.
+
 Details and links:
 - [research/01-chrome-web-store.md](research/01-chrome-web-store.md): every relevant Chrome extension, with users, rating and gaps
 - [research/02-edge-builtin-and-tech-limits.md](research/02-edge-builtin-and-tech-limits.md): Edge add-ons, what Chrome and Edge already do, and what an extension is allowed to do
