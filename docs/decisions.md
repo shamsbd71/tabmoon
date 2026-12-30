@@ -11,3 +11,4 @@ Owner decisions, newest last. Each line says when and why.
 - First-run journey design (clickable): https://claude.ai/artifact/RPjhFqCFSrT1XoAUdBWabr. Source files are in [design/canvas](design/canvas).
 - 2026-12-30: owner approved the design direction (v3 onboarding + v2 everyday screens) and asked to prepare the repo as an open-source project and run a value proposition and audience check before building.
 
+- 2026-12-30: value proposition and audience check done ([value-proposition.md](value-proposition.md)). Suggested main customer: developers and technical people with 100+ tabs; second: researchers, PhD students, journalists; Arc users as a launch channel; ADHD as tone, not a target. Store text and images drafted ([store-listing.md](store-listing.md)). Waiting for the owner to confirm the audience and the "never sell" promise.

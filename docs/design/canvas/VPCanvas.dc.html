@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Value proposition canvas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D4FD8}
+.h{font-family:'Space Grotesk',sans-serif;font-weight:700}
+.card{background:#FFFFFF;border-radius:20px;box-shadow:0 8px 30px rgba(20,24,30,0.10)}
+.t{border-collapse:collapse;width:100%;font-size:16px}
+.t th{text-align:left;font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#4A5261;padding:0 18px 10px 0;border-bottom:1px solid #D3DAE8}
+.t td{padding:13px 18px 13px 0;border-bottom:1px solid #E2E5EA;vertical-align:top;line-height:1.4}
+.t td:first-child{font-weight:600}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; box-sizing: border-box; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; color: #15181E; padding: 48px 56px; display: flex; flex-direction: column; gap: 22px">
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <h1 class="h" style="margin: 0; font-size: 36px">Keep every tab. Keep your browser fast.</h1>
+    <p style="margin: 0; font-size: 18px; color: #4A5261">Every competitor leads with &#8220;save X% memory&#8221;. None mentions backup. We lead with never losing a tab, then memory.</p>
+  </div>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px">
+    <div style="background: #EEF2FB; border-radius: 16px; padding: 18px 22px"><b style="font-size: 12px; letter-spacing: .5px; text-transform: uppercase; color: #1D4FD8">Their jobs</b><ul style="margin: 10px 0 0; padding-left: 20px; font-size: 16px; line-height: 1.4"><li style="margin: 0 0 6px">Keep many lines of work open at once</li><li style="margin: 0 0 6px">Come back days later and find the tab</li><li style="margin: 0 0 6px">Keep the laptop fast next to IDE and Docker</li><li style="margin: 0 0 6px">Skip the guilt of sorting and closing tabs</li></ul></div>
+    <div style="background: #E3F4EA; border-radius: 16px; padding: 18px 22px"><b style="font-size: 12px; letter-spacing: .5px; text-transform: uppercase; color: #17703F">What would make them happy</b><ul style="margin: 10px 0 0; padding-left: 20px; font-size: 16px; line-height: 1.4"><li style="margin: 0 0 6px">Never think about tabs or memory</li><li style="margin: 0 0 6px">Proof every tab is saved</li><li style="margin: 0 0 6px">Know which tab is heavy</li><li style="margin: 0 0 6px">Works on every Chromium browser</li></ul></div>
+  </div>
+  <div style="display: flex; flex-direction: column">
+    <div style="display: grid; grid-template-columns: 1fr 40px 1fr; padding-bottom: 8px"><b style="font-size: 12px; letter-spacing: .5px; text-transform: uppercase; color: #9A4A06">Their pains</b><span></span><b style="font-size: 12px; letter-spacing: .5px; text-transform: uppercase; color: #1D4FD8">What Tabrest does</b></div>
+    <div style="display: grid; grid-template-columns: 1fr 40px 1fr; align-items: center; border-top: 1px solid #E2E5EA; padding: 12px 0"><span style="font-size: 16px; line-height: 1.4">Afraid of losing tabs (crash, update, extension dies, Arc shut down)</span><span style="color: #1D4FD8; font-size: 20px; text-align: center" aria-hidden="true">&#8594;</span><span style="font-size: 16px; line-height: 1.4; color: #15181E">Uses the browser&#8217;s own sleeping, so tabs stay even if Tabrest is removed. Local backups with restore points. Never closes a tab by itself</span></div><div style="display: grid; grid-template-columns: 1fr 40px 1fr; align-items: center; border-top: 1px solid #E2E5EA; padding: 12px 0"><span style="font-size: 16px; line-height: 1.4">Browser slow, fan loud, crashes</span><span style="color: #1D4FD8; font-size: 20px; text-align: center" aria-hidden="true">&#8594;</span><span style="font-size: 16px; line-height: 1.4; color: #15181E">Keeps the browser under a memory limit. The heaviest unused tab sleeps first</span></div><div style="display: grid; grid-template-columns: 1fr 40px 1fr; align-items: center; border-top: 1px solid #E2E5EA; padding: 12px 0"><span style="font-size: 16px; line-height: 1.4">One tab eats gigabytes, and they can&#8217;t tell which</span><span style="color: #1D4FD8; font-size: 20px; text-align: center" aria-hidden="true">&#8594;</span><span style="font-size: 16px; line-height: 1.4; color: #15181E">Spots heavy video and social tabs. One tap refreshes, the video keeps its place</span></div><div style="display: grid; grid-template-columns: 1fr 40px 1fr; align-items: center; border-top: 1px solid #E2E5EA; padding: 12px 0"><span style="font-size: 16px; line-height: 1.4">The suspender itself is heavy</span><span style="color: #1D4FD8; font-size: 20px; text-align: center" aria-hidden="true">&#8594;</span><span style="font-size: 16px; line-height: 1.4; color: #15181E">Light by design, and shows its own memory use in the popup</span></div><div style="display: grid; grid-template-columns: 1fr 40px 1fr; align-items: center; border-top: 1px solid #E2E5EA; padding: 12px 0"><span style="font-size: 16px; line-height: 1.4">Closed-source extensions see every address and get sold</span><span style="color: #1D4FD8; font-size: 20px; text-align: center" aria-hidden="true">&#8594;</span><span style="font-size: 16px; line-height: 1.4; color: #15181E">MIT open source. No network, no analytics, no account. Never sold</span></div><div style="display: grid; grid-template-columns: 1fr 40px 1fr; align-items: center; border-top: 1px solid #E2E5EA; padding: 12px 0"><span style="font-size: 16px; line-height: 1.4">No time for setup</span><span style="color: #1D4FD8; font-size: 20px; text-align: center" aria-hidden="true">&#8594;</span><span style="font-size: 16px; line-height: 1.4; color: #15181E">3 one-tap questions, answers already picked. About 20 seconds</span></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

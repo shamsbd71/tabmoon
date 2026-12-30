@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Who is it for</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D4FD8}
+.h{font-family:'Space Grotesk',sans-serif;font-weight:700}
+.card{background:#FFFFFF;border-radius:20px;box-shadow:0 8px 30px rgba(20,24,30,0.10)}
+.t{border-collapse:collapse;width:100%;font-size:16px}
+.t th{text-align:left;font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#4A5261;padding:0 18px 10px 0;border-bottom:1px solid #D3DAE8}
+.t td{padding:13px 18px 13px 0;border-bottom:1px solid #E2E5EA;vertical-align:top;line-height:1.4}
+.t td:first-child{font-weight:600}
+</style>
+</helmet>
+<div style="width: 1440px; height: 800px; box-sizing: border-box; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; color: #15181E; padding: 48px 56px; display: flex; flex-direction: column; gap: 26px">
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <h1 class="h" style="margin: 0; font-size: 36px">Who it&#8217;s for</h1>
+    <p style="margin: 0; font-size: 18px; color: #4A5261">100+ tabs: about 1% of all internet users, but 8.5% of power users. This is a power-user product.</p>
+  </div>
+  <table class="t">
+    <thead><tr><th style="width: 24%">Group</th><th style="width: 36%">Evidence</th><th>Pain</th><th>Easy to reach</th><th>Verdict</th></tr></thead>
+    <tbody><tr><td>Developers and technical power users</td><td style="color:#4A5261">Reviews with 543, 670, 1,000 tabs; Chrome + IDE + Docker on 16 GB</td><td>High</td><td>High</td><td><b style="color:#1D4FD8">Main customer</b></td></tr><tr><td>Researchers, PhD students, journalists</td><td style="color:#4A5261">CMU study: half can&#8217;t close tabs, 25% had crashes</td><td>High</td><td>Medium</td><td><b style="color:#1D4FD8">Second customer</b></td></tr><tr><td>Arc users who just lost their browser</td><td style="color:#4A5261">Arc shut down 22 Dec 2026; 1M+ weekly users</td><td>High now</td><td>High for ~3 months</td><td><b style="color:#9A4A06">Launch channel</b></td></tr><tr><td>People with ADHD</td><td style="color:#4A5261">HN and r/ADHD: &#8220;1000 tabs open person&#8221;</td><td>High</td><td>Medium</td><td><b style="color:#4A5261">Tone for everyone</b></td></tr><tr><td>8&#8211;16 GB laptop owners</td><td style="color:#4A5261">Many HN posts; 8 GB was the base Mac until 2024</td><td>Medium</td><td>Low</td><td><b style="color:#4A5261">Supports the main one</b></td></tr><tr><td>Designers, PMs, traders</td><td style="color:#4A5261">No real evidence found</td><td>?</td><td>&#8212;</td><td><b style="color:#4A5261">Not targeted</b></td></tr></tbody>
+  </table>
+  <div style="background: #EEF2FB; border-radius: 16px; padding: 22px 26px; display: flex; flex-direction: column; gap: 6px">
+    <span style="font-size: 12px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: #1D4FD8">Ideal customer</span>
+    <span style="font-size: 19px; line-height: 1.45">A developer or technical person with 100 to 1,000+ tabs on an 8&#8211;32 GB laptop, next to an IDE or Docker. Tabs are their to-do list. They&#8217;ve lost tabs before, read the code before installing, and want no setup.</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -39,6 +39,8 @@ Chrome, Edge, Brave, Opera, Vivaldi and other Chromium browsers. A small optiona
 | File | What's in it |
 |---|---|
 | [docs/decisions.md](docs/decisions.md) | Product decisions and why they were made |
+| [docs/value-proposition.md](docs/value-proposition.md) | Who it's for and why they'd use it |
+| [docs/store-listing.md](docs/store-listing.md) | Store text, images and privacy answers |
 | [docs/rnd-summary.md](docs/rnd-summary.md) | Existing tools, the gap, technical limits |
 | [docs/research/](docs/research/) | Detailed research notes with sources |
 | [docs/design/](docs/design/) | First-run and everyday screens |

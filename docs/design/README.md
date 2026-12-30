@@ -4,6 +4,7 @@ The screens were designed as a clickable canvas. The source files are in [canvas
 
 | Page | Boards | Status |
 |---|---|---|
+| Audience & store listing | `Audience`, `VPCanvas`, `ListingCopy`, `Shot1`–`Shot5`, `TileSmall`, `Marquee` | **Draft for review.** Who it's for, the value proposition, store text, 5 screenshots and 2 promo tiles |
 | Onboarding (v3) | `Onb*.dc.html` | **Chosen.** Opens in a new tab after install: hello, 3 one-tap questions, result |
 | Simple (v2) | `Simple*.dc.html` | **Chosen for everyday use:** in-browser messages with Undo, toolbar popup. Its single setup screen is replaced by v3 |
 | Detailed (v1) | all other boards | Kept for comparison: the longer setup and the heavy-tab overlay with more choices |
