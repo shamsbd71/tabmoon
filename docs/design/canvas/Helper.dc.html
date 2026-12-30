@@ -19,7 +19,7 @@ a{color:#1D4FD8}a:hover{color:#163FAD}
   <div style="width: 280px; flex-shrink: 0; box-sizing: border-box; padding: 36px 28px; background: #F6F7F9; border-right: 1px solid #E2E5EA; display: flex; flex-direction: column; gap: 36px">
     <div style="display: flex; align-items: center; gap: 10px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">
       <svg width="28" height="28" viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="2" y="5" width="22" height="17" rx="4" stroke="#1D4FD8" stroke-width="2"></rect><path d="M2 10h22" stroke="#1D4FD8" stroke-width="2"></path><path d="M16 13.5a3.5 3.5 0 1 0 2.6 5.8 3 3 0 0 1-2.6-5.8Z" fill="#1D4FD8"></path></svg>
-      Tabrest
+      Tabmoon
     </div>
     <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 15px">
       <li style="padding: 10px 12px; color: #4A5261">✓ Welcome</li>
@@ -99,13 +99,13 @@ a{color:#1D4FD8}a:hover{color:#163FAD}
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { os: 'mac' }; }
   renderVals() {
-    const allow = { n: 1, title: 'Allow in your browser', text: 'Your browser asks once if the extension may talk to an app on this computer.', hasAsk: true, ask: '"Tabrest wants to: Communicate with cooperating native applications"  →  Allow' };
+    const allow = { n: 1, title: 'Allow in your browser', text: 'Your browser asks once if the extension may talk to an app on this computer.', hasAsk: true, ask: '"Tabmoon wants to: Communicate with cooperating native applications"  →  Allow' };
     const plans = {
       mac: { cta: 'Get helper for macOS', steps: [allow,
-        { n: 2, title: 'Download and open Tabrest Helper.pkg', text: '2 MB, signed and checked by Apple. It installs for your user only.', hasAsk: true, ask: 'macOS: "Tabrest Helper was downloaded from the internet. Are you sure you want to open it?"  →  Open' },
+        { n: 2, title: 'Download and open Tabmoon Helper.pkg', text: '2 MB, signed and checked by Apple. It installs for your user only.', hasAsk: true, ask: 'macOS: "Tabmoon Helper was downloaded from the internet. Are you sure you want to open it?"  →  Open' },
         { n: 3, title: 'Done', text: 'This page notices the helper by itself and switches to exact numbers.', hasAsk: false, ask: '' }] },
       win: { cta: 'Get helper for Windows', steps: [allow,
-        { n: 2, title: 'Download and run TabrestHelper-Setup.exe', text: '3 MB, signed. Works on Windows 10 and 11.', hasAsk: true, ask: 'Windows: "Do you want to allow this app to make changes?" Publisher: Tabrest  →  Yes' },
+        { n: 2, title: 'Download and run TabmoonHelper-Setup.exe', text: '3 MB, signed. Works on Windows 10 and 11.', hasAsk: true, ask: 'Windows: "Do you want to allow this app to make changes?" Publisher: Tabmoon  →  Yes' },
         { n: 3, title: 'Done', text: 'This page notices the helper by itself and switches to exact numbers.', hasAsk: false, ask: '' }] },
       linux: { cta: 'Get helper for Linux', steps: [allow,
         { n: 2, title: 'Install the .deb or .rpm package', text: 'Or the one-line script for other systems. Each file has a checksum you can verify.', hasAsk: true, ask: 'Your system asks for your password to install the package  →  enter it' },

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tabmoon</title>
+  <link rel="stylesheet" href="../shared/ui.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="head">
+    <div class="logo" id="logo"></div>
+    <button class="link small" id="settings">Settings</button>
+  </header>
+
+  <section class="card use">
+    <p class="muted small">Your browser is using</p>
+    <p class="big"><b id="used">…</b> <span class="muted" id="of"></span></p>
+    <div class="bar" id="bar"><span style="width:0%"></span></div>
+    <p class="muted small" id="counts"></p>
+  </section>
+
+  <button class="btn btn-primary btn-block" id="free">Free memory</button>
+  <div class="freed" id="freed" hidden>
+    <span id="freedText"></span>
+    <button class="link" id="freedUndo">Undo</button>
+  </div>
+
+  <section class="recent" id="recentBox" hidden>
+    <h2 class="small muted">Recent</h2>
+    <ul id="recent"></ul>
+  </section>
+
+  <footer class="foot">
+    <button class="link small" id="backups">Backups</button>
+    <span class="muted small" id="backupLine"></span>
+    <span class="muted small est" title="Browsers don't share exact numbers with extensions, so Tabmoon estimates them.">≈ estimated</span>
+  </footer>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Value proposition and ideal customer
 
-2026-12-30. Built with the Value Proposition Canvas method: first the customer (their jobs, pains and gains), then what Tabrest offers (features, pain relievers, gain creators), then a check that the two fit. Evidence is in [research/03](research/03-user-pain-and-pricing.md) and [research/04](research/04-store-rules-and-audience.md).
+2026-12-30. Built with the Value Proposition Canvas method: first the customer (their jobs, pains and gains), then what Tabmoon offers (features, pain relievers, gain creators), then a check that the two fit. Evidence is in [research/03](research/03-user-pain-and-pricing.md) and [research/04](research/04-store-rules-and-audience.md).
 
 ## 1. Who keeps 100+ tabs?
 
@@ -46,9 +46,9 @@ The second customer (researchers, PhD students, journalists) has the same profil
 
 ## 4. Value map
 
-| Their pain or gain | What Tabrest does about it |
+| Their pain or gain | What Tabmoon does about it |
 |---|---|
-| Fear of losing tabs | Uses the browser's own tab sleeping, so tabs stay even if Tabrest is removed. Backs up every tab locally, with restore points. Never closes a tab by itself |
+| Fear of losing tabs | Uses the browser's own tab sleeping, so tabs stay even if Tabmoon is removed. Backs up every tab locally, with restore points. Never closes a tab by itself |
 | Slow browser, crashes | Keeps the browser under a memory limit by sleeping the heaviest unused tab first |
 | One tab eats gigabytes | Spots heavy video and social tabs and offers one tap: refresh it (the video keeps its place) |
 | The suspender itself is heavy | Light by design: no replacement pages, no heavy background work. Its own memory use is shown in the popup |
@@ -66,9 +66,9 @@ The second customer (researchers, PhD students, journalists) has the same profil
 | Trust | Yes: open source and local only |
 
 **Main message:** *Keep every tab. Keep your browser fast.*
-Every competitor leads with "save X% memory". Tabrest leads with "never lose a tab" and "made for hundreds of tabs", and adds memory second.
+Every competitor leads with "save X% memory". Tabmoon leads with "never lose a tab" and "made for hundreds of tabs", and adds memory second.
 
-**One-line positioning:** For people who keep hundreds of tabs open, Tabrest is a free, open-source tab sleeper that keeps the browser under a memory limit and backs up every tab. Unlike timer-based suspenders, it sleeps the heaviest unused tab first and uses the browser's own sleeping, so nothing is ever lost.
+**One-line positioning:** For people who keep hundreds of tabs open, Tabmoon is a free, open-source tab sleeper that keeps the browser under a memory limit and backs up every tab. Unlike timer-based suspenders, it sleeps the heaviest unused tab first and uses the browser's own sleeping, so nothing is ever lost.
 
 ## 6. What this changes in the product
 
@@ -81,7 +81,7 @@ The design stays the same. These are the details tuned for the main customer:
 | Onboarding question 3 (heavy tab) | "Ask me" stays picked. Developers like control at first; they can switch to "Just fix it" later |
 | Tabs never slept | Pinned, playing sound, in a call, with unsaved typing, the active tab in each window, and tabs used in the last 30 minutes |
 | Heavy-tab limits | Video and social tabs over 1 GB count as heavy. Work sites (docs, design, code) are never shown the card |
-| Popup | Show Tabrest's own memory use in small text, to answer "is the suspender heavy?" |
+| Popup | Show Tabmoon's own memory use in small text, to answer "is the suspender heavy?" |
 | Backups | Local, automatic every few minutes, kept for 30 days, export to a file. Import from OneTab, Session Buddy and Arc's export later |
 | Words | "Sleep", not "suspend" or "discard". "Estimated" next to per-tab memory. No guilt words ("hoarding", "clutter") |
 

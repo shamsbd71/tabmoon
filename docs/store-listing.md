@@ -6,8 +6,8 @@
 
 | Field | Text | Length |
 |---|---|---|
-| Name (max 75) | **Tabrest: sleep heavy tabs, back up every tab** | 44 |
-| Short name (12 recommended) | Tabrest | 7 |
+| Name (max 75) | **Tabmoon: sleep heavy tabs, back up every tab** | 44 |
+| Short name (12 recommended) | Tabmoon | 7 |
 | Summary (max 132) | **Made for hundreds of tabs. Sleeps heavy tabs you aren't using, keeps memory under your limit, and backs up every tab.** | 117 |
 
 Rules followed: no "Chrome" in the name, no other extension names, no "% saved" claims, most important words first.
@@ -16,11 +16,11 @@ Rules followed: no "Chrome" in the name, no other extension names, no "% saved" 
 
 > Keep every tab. Keep your browser fast.
 >
-> Tabrest is for people who keep hundreds of tabs open and are afraid to close them. It puts tabs you aren't using to sleep, keeps the browser under a memory limit you choose, and keeps a backup of every tab on your computer. Nothing is closed, and nothing is lost.
+> Tabmoon is for people who keep hundreds of tabs open and are afraid to close them. It puts tabs you aren't using to sleep, keeps the browser under a memory limit you choose, and keeps a backup of every tab on your computer. Nothing is closed, and nothing is lost.
 >
 > WHAT IT DOES
 > • Sleeps the right tabs: when the browser nears its limit, the heaviest tab you aren't using sleeps first. Sleeping tabs stay in your tab bar. Click one to wake it.
-> • Never loses a tab: it uses the browser's own tab sleeping, so your tabs stay even if you remove Tabrest. Every tab is also backed up locally, with restore points.
+> • Never loses a tab: it uses the browser's own tab sleeping, so your tabs stay even if you remove Tabmoon. Every tab is also backed up locally, with restore points.
 > • Finds the heavy one: if a video or social site grows to gigabytes, one tap refreshes it, and your video keeps its place.
 > • Keeps the right tabs awake: pinned tabs, music, calls, forms you're typing in, and sites you choose are never put to sleep.
 > • Shows every action with Undo, and never closes a tab by itself.
@@ -44,7 +44,7 @@ About 1,300 characters. Check before publishing: the copy uses "tab" naturally m
 
 Same text, with two changes, because Edge doesn't allow mentioning other browsers:
 - Remove the line "Works on Brave, Opera, Vivaldi and other Chromium browsers too."
-- After the first paragraph, add: "Your browser already sleeps some tabs. Tabrest adds a backup of every tab, a memory limit you set, and a one-tap fix for the one tab that uses far too much."
+- After the first paragraph, add: "Your browser already sleeps some tabs. Tabmoon adds a backup of every tab, a memory limit you set, and a one-tap fix for the one tab that uses far too much."
 
 Edge needs 250 to 10,000 characters, so this fits.
 
@@ -67,10 +67,10 @@ Edge needs 250 to 10,000 characters, so this fits.
 | `storage`, `unlimitedStorage` | Keep the backup of hundreds of tabs and the user's settings on the device |
 | `alarms` | Check memory every few minutes and take regular backups |
 | `system.memory` | Read the computer's total memory to suggest a limit |
-| Host access (all sites) | Estimate each tab's memory, keep a video's place when it refreshes, and show the heavy-tab card on that page |
-| `nativeMessaging` (optional) | Only if the user installs the optional desktop helper for exact memory numbers |
+| `scripting` | Add Tabmoon's small page script to tabs that were already open when it was installed |
+| Host access (all sites) | Estimate each tab's memory, notice unsent typing so that tab is never slept, keep a video's place when it refreshes, and show the heavy-tab card and the one-line messages on that page |
 
-Every permission must be one the extension uses at launch, so leave out the helper permission if it isn't ready.
+These match `extension/manifest.json` in version 0.1.0. The helper's `nativeMessaging` permission is left out until the helper exists.
 
 **Data use:** declare "Web history" (tab addresses and titles). It's stored only on the device, never sent, never sold, and not used for anything else. The store needs this even for data that stays on the device. Check the exact checkbox names in the dashboard (not confirmed).
 

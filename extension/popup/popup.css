@@ -1,0 +1,16 @@
+body { width: 340px; padding: 14px; display: grid; gap: 12px; }
+.head { display: flex; align-items: center; justify-content: space-between; }
+.use { padding: 14px; display: grid; gap: 6px; }
+.big { font-size: 15px; }
+.big b { font-size: 28px; letter-spacing: -0.02em; }
+.freed { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px;
+  background: var(--green-tint); color: var(--green); font-weight: 600; }
+.recent h2 { font-weight: 600; margin-bottom: 6px; }
+.recent ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.recent li { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; background: #FFF; border-radius: 10px; padding: 9px 10px; }
+.recent li .text { flex: 1; color: var(--ink-2); }
+.recent li .when { color: var(--ink-3); }
+.recent li.auto { box-shadow: inset 3px 0 0 var(--amber); }
+.recent li.undone .text { text-decoration: line-through; }
+.foot { display: flex; align-items: center; gap: 8px; }
+.foot .est { margin-left: auto; cursor: help; }

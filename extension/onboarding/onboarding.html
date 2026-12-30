@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome to Tabmoon</title>
+  <link rel="icon" href="../icons/32.png">
+  <link rel="stylesheet" href="../shared/ui.css">
+  <link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+  <main class="frame">
+    <header class="top">
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <button class="skip link" id="skip" hidden>Skip</button>
+    </header>
+
+    <!-- 1. Hello -->
+    <section class="screen" data-screen="hello">
+      <div class="hello-art" id="helloTabs" aria-hidden="true"></div>
+      <div class="logo big" id="logo"></div>
+      <h1 class="title">Keep every tab.<br>Keep your browser fast.</h1>
+      <p class="lead">3 quick taps. About 20 seconds.</p>
+      <div class="actions">
+        <button class="btn btn-primary btn-block" data-next>Let’s go</button>
+        <p class="foot">Free · open source · nothing leaves this computer</p>
+      </div>
+    </section>
+
+    <!-- 2. What matters most -->
+    <section class="screen" data-screen="goal" hidden>
+      <h1 class="title">What matters most to you?</h1>
+      <p class="lead" id="ramLine">Checking your computer’s memory…</p>
+      <div class="options" id="goalOptions" role="radiogroup" aria-label="What matters most"></div>
+      <div class="actions"><button class="btn btn-primary btn-block" data-next>Continue</button></div>
+    </section>
+
+    <!-- 3. Never sleep -->
+    <section class="screen" data-screen="awake" hidden>
+      <h1 class="title">Which sites should never sleep?</h1>
+      <p class="lead" id="awakeLead">From your open tabs. We picked the ones that play sound or get messages.</p>
+      <div class="chips" id="chips"></div>
+      <div class="actions"><button class="btn btn-primary btn-block" data-next id="awakeNext">Continue</button></div>
+    </section>
+
+    <!-- 4. Heavy tabs -->
+    <section class="screen" data-screen="heavy" hidden>
+      <h1 class="title">A YouTube tab is using 4 GB. What should happen?</h1>
+      <p class="lead">Video and social tabs should never need that much.</p>
+      <div class="options" id="heavyOptions" role="radiogroup" aria-label="Heavy tabs"></div>
+      <div class="actions"><button class="btn btn-primary btn-block" data-next>Continue</button></div>
+    </section>
+
+    <!-- 5. Ready -->
+    <section class="screen" data-screen="ready" hidden>
+      <h1 class="title">You’re set.</h1>
+      <ul class="done" id="doneList"></ul>
+
+      <div class="offer card" id="offer" hidden>
+        <p class="offer-top" id="offerCount"></p>
+        <p class="offer-big"><b id="offerBytes"></b> can be freed right now.</p>
+        <p class="muted small">They stay in your tab bar. Click one to wake it.</p>
+      </div>
+      <div class="slept card" id="slept" hidden>
+        <span class="moon" aria-hidden="true">☽</span>
+        <div>
+          <p><b id="sleptLine"></b></p>
+          <p class="muted small" id="sleptSub"></p>
+        </div>
+        <button class="link" id="undo">Undo</button>
+      </div>
+      <p class="muted" id="nothing" hidden></p>
+
+      <div class="actions">
+        <div id="offerButtons" hidden>
+          <button class="btn btn-primary btn-block" id="sleepNow">Sleep them now</button>
+          <button class="btn btn-ghost btn-block" id="notNow">Not now</button>
+        </div>
+        <button class="btn btn-primary btn-block" id="close" hidden>Back to my tabs</button>
+        <p class="foot">Free · open source · nothing leaves this computer</p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="onboarding.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabmoon settings and backups</title>
+  <link rel="icon" href="../icons/32.png">
+  <link rel="stylesheet" href="../shared/ui.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="page">
+    <header class="head">
+      <div class="logo" id="logo"></div>
+      <nav class="tabs" aria-label="Sections">
+        <a href="#settings" id="navSettings">Settings</a>
+        <a href="#backups" id="navBackups">Backups</a>
+      </nav>
+    </header>
+
+    <section id="settingsView">
+      <div class="card block">
+        <h2>Keep the browser under</h2>
+        <p class="muted" id="ramLine"></p>
+        <div class="seg" id="limit" role="radiogroup" aria-label="Memory limit"></div>
+      </div>
+
+      <div class="card block">
+        <h2>Heavy video and social tabs</h2>
+        <p class="muted">When one uses more than 1 GB.</p>
+        <div class="seg" id="heavy" role="radiogroup" aria-label="Heavy tabs"></div>
+      </div>
+
+      <div class="card block">
+        <h2>Sites that never sleep</h2>
+        <div class="sites" id="sites"></div>
+        <form class="add" id="addForm">
+          <label class="sr" for="addSite">Add a site</label>
+          <input id="addSite" type="text" placeholder="Add a site, like github.com" autocomplete="off" spellcheck="false">
+          <button class="btn btn-soft" type="submit">Add</button>
+        </form>
+        <p class="muted small">Also always awake: the tab you’re on, pinned tabs, tabs playing sound, tabs you’re typing in, and tabs used in the last 30 minutes.</p>
+      </div>
+
+      <p class="saved small" id="saved" role="status"></p>
+    </section>
+
+    <section id="backupsView" hidden>
+      <div class="card block">
+        <div class="row">
+          <div>
+            <h2>Backups</h2>
+            <p class="muted">Every tab is saved every 5 minutes when something changes. Kept for 30 days, on this computer only.</p>
+          </div>
+        </div>
+        <div class="row buttons">
+          <button class="btn btn-soft" id="backupNow">Back up now</button>
+          <button class="btn btn-soft" id="export">Export to a file</button>
+          <label class="btn btn-soft" for="importFile">Import</label>
+          <input type="file" id="importFile" accept=".json,.txt,text/plain,application/json" hidden>
+        </div>
+        <p class="muted small">Import takes a Tabmoon export or a OneTab export (text).</p>
+        <p class="small status" id="backupStatus" role="status"></p>
+      </div>
+
+      <div class="search">
+        <label class="sr" for="find">Find a tab in your backups</label>
+        <input id="find" type="search" placeholder="Find a tab in your backups" autocomplete="off">
+      </div>
+      <div id="found"></div>
+      <ul class="points" id="points"></ul>
+    </section>
+
+    <footer class="foot muted small">
+      Tabmoon is free and open source. Nothing leaves this computer.
+    </footer>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

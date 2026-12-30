@@ -1,4 +1,4 @@
-# Research 04: Store listing rules and ideal customer (Tabrest)
+# Research 04: Store listing rules and ideal customer (Tabmoon)
 
 Date of research: 2026-12-30. Every fact has a source. "Unconfirmed" means I could not check it against a primary source.
 
@@ -24,10 +24,10 @@ Date of research: 2026-12-30. Every fact has a source. "Unconfirmed" means I cou
 | Other fields | Official URL (a verified site you own; verified publishers get it shown under the title), Homepage URL, Support URL, Mature content toggle. | https://developer.chrome.com/docs/webstore/cws-dashboard-listing |
 
 **Category.** You pick one primary category. The current extension categories are: Accessibility, Art & Design, Communication, Developer Tools, Education, Entertainment, **Functionality & UI** ("Enhancements to the Chrome interface, such as tab managers and shortcut tools"), Games, Household, Just for Fun, News & Weather, Privacy & Security, Shopping, Social Media & Networking, Tools, Travel, Well-being, and **Workflow & Planning** (time tracking, focus tools, to-do lists). Source: https://developer.chrome.com/docs/webstore/best-practices (the change from 11 to 17 categories was announced on 2023-08-24: https://groups.google.com/a/chromium.org/g/chromium-extensions/c/YS-HD7Ta3EQ).
-- **Fit for Tabrest: Functionality & UI.** The docs name "tab managers" under it. Competitors split between the two: Auto Tab Discard, Tab Suspender and OneTab are in Functionality & UI, and The Marvellous Suspender is in Workflow & Planning (from their store pages, fetched 2026-12-30; URLs are in the competitor section).
+- **Fit for Tabmoon: Functionality & UI.** The docs name "tab managers" under it. Competitors split between the two: Auto Tab Discard, Tab Suspender and OneTab are in Functionality & UI, and The Marvellous Suspender is in Workflow & Planning (from their store pages, fetched 2026-12-30; URLs are in the competitor section).
 
 **Single Purpose policy (exact text).** "An extension must have a single purpose that is narrow and easy to understand." "Don't create an extension that requires users to accept bundles of unrelated functionality." "If two pieces of functionality are clearly separate, they should be put into two different extensions." Examples of violations: ratings plus ad injection, toolbars with many services, an email notifier combined with a news aggregator, New Tab pages that change search. Source: https://developer.chrome.com/docs/webstore/program-policies/quality-guidelines
-- What this means for Tabrest (my reading, not policy text): sleeping tabs, the memory limit, tab backup and the heavy-tab prompt need to be described as one purpose, for example "keep a browser with hundreds of tabs fast and safe". Backup should be presented as protection for slept tabs, not as a separate session-manager product.
+- What this means for Tabmoon (my reading, not policy text): sleeping tabs, the memory limit, tab backup and the heavy-tab prompt need to be described as one purpose, for example "keep a browser with hundreds of tabs fast and safe". Backup should be presented as protection for slept tabs, not as a separate session-manager product.
 
 **Privacy practices tab.** Source: https://developer.chrome.com/docs/webstore/cws-dashboard-privacy
 - Single purpose description (a text field).
@@ -35,7 +35,7 @@ Date of research: 2026-12-30. Every fact has a source. "Unconfirmed" means I cou
 - Data usage: the first group of checkboxes says which data types you collect. The second group certifies the disclosures, including the Limited Use policy. These are shown to users and must match your privacy policy.
 - Privacy policy URL.
 - No character limits are documented for these fields. Exact checkbox labels are not on the page: **unconfirmed** (check the dashboard).
-- **Important for Tabrest:** the User Data FAQ says products that handle user data must post a privacy policy, and disclosure applies "even when data is processed or stored locally on a user's device". Tab URLs and titles count as "Web browsing activity". So a local-only backup still needs a privacy policy and a disclosure. Source: https://developer.chrome.com/docs/webstore/program-policies/user-data-faq
+- **Important for Tabmoon:** the User Data FAQ says products that handle user data must post a privacy policy, and disclosure applies "even when data is processed or stored locally on a user's device". Tab URLs and titles count as "Web browsing activity". So a local-only backup still needs a privacy policy and a disclosure. Source: https://developer.chrome.com/docs/webstore/program-policies/user-data-faq
 
 **Keyword stuffing, misleading claims, other brands.** Source: https://developer.chrome.com/docs/webstore/program-policies/listing-requirements
 - Metadata must not be "misleading, inaccurate, incomplete". This covers the description, title, icon, screenshots, promo images, developer name and category.
@@ -77,7 +77,7 @@ Main source: https://learn.microsoft.com/en-us/microsoft-edge/extensions/publish
 - 1.6: no permissions requested "solely for the purpose of future proofing".
 - Edge ranking uses name, description relevance, popularity (number of ratings and average rating) and user experience: https://learn.microsoft.com/en-us/microsoft-edge/extensions-chromium/publish/add-ons-store-curation
 - Edge category list: **unconfirmed** (not on Learn, and the Add-ons site is rendered with JavaScript). "Productivity" is the likely fit.
-- Note: Edge has its own built-in "Sleeping tabs", so the Edge listing must explain what Tabrest adds (a memory limit, a backup, and the heavy-tab question). The claim that Edge ships Sleeping tabs is common knowledge and was not re-checked here: **unconfirmed** for this note.
+- Note: Edge has its own built-in "Sleeping tabs", so the Edge listing must explain what Tabmoon adds (a memory limit, a backup, and the heavy-tab question). The claim that Edge ships Sleeping tabs is common knowledge and was not re-checked here: **unconfirmed** for this note.
 
 ### A3. One asset set that works in both stores
 - Icon: 128x128 in the ZIP; upload a 300x300 logo to Edge.
@@ -95,7 +95,7 @@ Main source: https://learn.microsoft.com/en-us/microsoft-edge/extensions/publish
 - Bitkom, a representative survey of German internet users (2025-03-21): **1% have more than 100 tabs**, 2% have 51 to 100, 65% have 2 to 10. https://www.bitkom.org/Presse/Presseinformation/So-viele-Tabs-haben-Deutsche-offen (English summary: https://euro-security.de/en/too-many-tabs-thats-how-many-browser-pages-germans-have-open)
 - Opensource.com reader poll (1,514 votes, 2019): 45% usually have 20+ tabs. https://opensource.com/article/19/6/how-many-browser-tabs
 - HackerNoon informal poll: 20% say they have had over 100 tabs (self-selected; reported in search results, page not read: **unconfirmed**). https://hackernoon.com/how-many-browser-tabs-do-you-currently-have-open
-- Takeaway: 100+ tab users are about 1% of the general public but about 8.5% of power-user browser audiences. Tabrest should target power users, not the mass market.
+- Takeaway: 100+ tab users are about 1% of the general public but about 8.5% of power-user browser audiences. Tabmoon should target power users, not the mass market.
 
 ### B1. CMU tab overload study (Chang, Hahn, Kim, Coupland, Breneisen, Kim, Hwong, Kittur; CHI 2021, "When the Tab Comes Due: Challenges in the Cost Structure of Browser Tab Usage")
 - 103 participants surveyed and interviewed, plus 7 more in design interviews: https://www.sciencealert.com/tab-overload-is-a-common-problem-for-people-browsing-the-internet-survey-finds
@@ -103,7 +103,7 @@ Main source: https://learn.microsoft.com/en-us/microsoft-edge/extensions/publish
 - Why people keep tabs: as reminders and external memory; fear of having to search again; the "blackhole effect" ("People feared that as soon as something went out of sight, it was gone", Kittur); feeling invested in the tabs they have. https://www.cmu.edu/news/stories/archives/2021/may/overcoming-tab-overload.html
 - Participant quote: "It's the fear of missing something important or something that will lead to enlightenment." (ScienceAlert, above)
 - Who: the press coverage does not give participants' jobs. One search summary mentioned an interview study with 10 researchers: **unconfirmed** (ACM DL https://dl.acm.org/doi/10.1145/3411764.3445585 returned 403).
-- **Product implication:** the real fear is losing tabs, not RAM. Tabrest's local backup and sleeping (rather than closing) speak directly to the "blackhole effect". Copy should promise "nothing is closed, nothing is lost".
+- **Product implication:** the real fear is losing tabs, not RAM. Tabmoon's local backup and sleeping (rather than closing) speak directly to the "blackhole effect". Copy should promise "nothing is closed, nothing is lost".
 
 ### B2. Audience groups
 
@@ -164,7 +164,7 @@ Google autocomplete (US English, fetched 2026-12-30 from suggestqueries.google.c
 - "arc browser alternative chromium", "chrome auto archive tabs"
 Words from reviews and HN: "tab hoarder" / "tab hoarding", "suspend", "discard", "freeze", "sleeping tabs", "hibernate", "park", "RAM".
 
-The YouTube and "lost tabs" queries back two Tabrest features directly: the heavy-tab prompt and the local backup.
+The YouTube and "lost tabs" queries back two Tabmoon features directly: the heavy-tab prompt and the local backup.
 
 ### B4. Recommended primary audience (my synthesis)
 1. **Developers and technical power users with 100+ tabs on 8 to 32 GB machines.** This is the strongest evidence in store reviews and on HN. They value open source and local-only, and they use a lot of RAM alongside the browser.
@@ -183,6 +183,6 @@ ADHD is a cross-cutting tone (no shame, no forced closing) rather than a separat
 | Tab Suspender | "Automatically suspend, park, hibernate inactive tabs and save up to 80% of memory, reduce load on your device, battery and heat." | Functionality & UI | https://chromewebstore.google.com/detail/fiabciakcmgepblmdkmemdbbkilneeeh |
 | OneTab (adjacent: tab saver) | "Save up to 95% memory and reduce tab clutter" | Functionality & UI | https://chromewebstore.google.com/detail/chphlpgkkbolifaimnlloiipkdnihall |
 
-Patterns: all of them lead with "memory" and percentages (80%, 95%). None mentions backup, safety or the number of tabs (for example 200+), and none mentions a memory limit. Positioning gap for Tabrest: "made for hundreds of tabs" plus "never lose a tab" plus "a memory limit you set". Avoid unverifiable "% saved" claims (misleading-metadata risk).
+Patterns: all of them lead with "memory" and percentages (80%, 95%). None mentions backup, safety or the number of tabs (for example 200+), and none mentions a memory limit. Positioning gap for Tabmoon: "made for hundreds of tabs" plus "never lose a tab" plus "a memory limit you set". Avoid unverifiable "% saved" claims (misleading-metadata risk).
 
 Review signals worth using: fear of loss ("Extensions suddenly stopped working, and all frozen tabs were lost", a Marvellous Suspender review) and CPU or RAM cost of the suspender itself ("it was taking about ~3GB of RAM!", a Tab Suspender review; "CPU usage for this plugin is insane", a Marvellous Suspender review). Both point to: lightweight, native discard, local backup.

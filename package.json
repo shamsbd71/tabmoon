@@ -1,0 +1,20 @@
+{
+  "name": "tabmoon",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sleeps heavy tabs you aren't using, keeps memory under your limit, and backs up every tab.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check": "node scripts/check.mjs",
+    "pack": "node scripts/pack.mjs",
+    "e2e": "node test/e2e/browser.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}
