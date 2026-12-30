@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>In the browser</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D4FD8}a:hover{color:#163FAD}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; font-family: Inter, system-ui, sans-serif; color: #15181E; background: #DDE1E7; display: flex; flex-direction: column; overflow: hidden">
+  <div style="display: flex; align-items: flex-end; gap: 2px; padding: 8px 12px 0; height: 38px; box-sizing: border-box">
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="6">
+      <div style="display: flex; align-items: center; gap: 6px; padding: 0 12px; height: 30px; width: 168px; box-sizing: border-box; border-radius: 8px 8px 0 0; font-size: 12px; background: {{t.bg}}; color: {{t.fg}}; font-style: {{t.style}}">
+        <sc-if value="{{t.asleep}}" hint-placeholder-val="{{ false }}">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#8A93A3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-label="asleep" role="img"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"></path></svg>
+        </sc-if>
+        <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.title}}</span>
+      </div>
+    </sc-for>
+    <div style="display: flex; align-items: center; padding: 0 12px; height: 30px; font-size: 12px; color: #4A5261">+ 208</div>
+  </div>
+  <div style="display: flex; align-items: center; gap: 12px; padding: 6px 12px; background: #FFFFFF; border-bottom: 1px solid #E2E5EA">
+    <div style="flex: 1; height: 30px; border-radius: 15px; background: #F1F3F6; display: flex; align-items: center; padding: 0 14px; font-size: 13px; color: #4A5261">{{address}}</div>
+    <a href="SimplePopup.dc.html" aria-label="Open Tabrest" style="display: flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 10px; border-radius: 999px; background: #E8EEFC; color: #163FAD; font-size: 12px; font-weight: 600; text-decoration: none">
+      <svg width="16" height="16" viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="2" y="5" width="22" height="17" rx="4" stroke="#1D4FD8" stroke-width="2"></rect><path d="M2 10h22" stroke="#1D4FD8" stroke-width="2"></path><path d="M16 13.5a3.5 3.5 0 1 0 2.6 5.8 3 3 0 0 1-2.6-5.8Z" fill="#1D4FD8"></path></svg>
+      {{badge}}
+    </a>
+  </div>
+
+  <div style="flex: 1; position: relative; background: #F6F7F9">
+    <div style="position: absolute; inset: 0; padding: 24px 40px; display: flex; gap: 24px" aria-hidden="true">
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 14px">
+        <div style="height: 400px; border-radius: 12px; background: {{pageBlock}}"></div>
+        <div style="height: 22px; width: 60%; border-radius: 6px; background: #D5DAE1"></div>
+        <div style="height: 14px; width: 40%; border-radius: 6px; background: #E2E5EA"></div>
+      </div>
+      <div style="width: 320px; display: flex; flex-direction: column; gap: 12px">
+        <div style="height: 80px; border-radius: 10px; background: #E2E5EA"></div>
+        <div style="height: 80px; border-radius: 10px; background: #E2E5EA"></div>
+        <div style="height: 80px; border-radius: 10px; background: #E2E5EA"></div>
+      </div>
+    </div>
+
+    <sc-if value="{{showAsk}}" hint-placeholder-val="{{ false }}">
+      <div role="dialog" aria-labelledby="ask-title" style="position: absolute; top: 20px; right: 24px; width: 360px; background: #FFFFFF; border-radius: 16px; box-shadow: 0 16px 48px rgba(21,24,30,0.28); padding: 20px; display: flex; flex-direction: column; gap: 12px">
+        <h2 id="ask-title" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; line-height: 1.2">This tab is using 4.1 GB</h2>
+        <span style="font-size: 14px; color: #4A5261">Your video picks up at 12:41.</span>
+        <div style="display: flex; gap: 10px; align-items: center">
+          <button type="button" onClick="{{refresh}}" style="flex: 1; min-height: 46px; border-radius: 10px; border: 0; background: #1D4FD8; color: #FFFFFF; font: 600 15px Inter, sans-serif; cursor: pointer">Refresh it</button>
+          <button type="button" onClick="{{notNow}}" style="min-height: 46px; padding: 0 14px; border-radius: 10px; border: 0; background: transparent; color: #4A5261; font: 600 14px Inter, sans-serif; cursor: pointer">Not now</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{showToast}}" hint-placeholder-val="{{ true }}">
+      <div role="status" style="position: absolute; left: 24px; bottom: 24px; background: #15181E; color: #FFFFFF; border-radius: 12px; padding: 12px 16px; display: flex; align-items: center; gap: 18px; font-size: 14px; box-shadow: 0 10px 30px rgba(21,24,30,0.25)">
+        <span>{{toast}}</span>
+        <sc-if value="{{canUndo}}" hint-placeholder-val="{{ true }}">
+          <button type="button" onClick="{{undo}}" style="min-height: 32px; border: 0; background: transparent; padding: 0; font: 600 14px Inter, sans-serif; color: #9DB8FF; cursor: pointer">Undo</button>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <button type="button" onClick="{{next}}" style="position: absolute; right: 24px; bottom: 24px; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px dashed #8A93A3; background: #FFFFFF; color: #4A5261; font: 600 13px Inter, sans-serif; cursor: pointer">{{nextLabel}}</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"moment":{"editor":"enum","options":["Right after install","Near the limit","Heavy tab you are watching","Heavy tab in the background","It learned a site"],"default":"Right after install"},"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { step: null, undone: false, acted: false }; }
+  renderVals() {
+    const names = ['Right after install', 'Near the limit', 'Heavy tab you are watching', 'Heavy tab in the background', 'It learned a site'];
+    const start = Math.max(0, names.indexOf(this.props.moment ?? 'Right after install'));
+    const i = this.state.step ?? start;
+    const go = (n) => this.setState({ step: n % names.length, undone: false, acted: false });
+    const m = [
+      { toast: 'Slept 61 tabs you hadn\u2019t used for 2+ days. Freed 4.2 GB.', badge: '5.2 GB', addr: 'mail.google.com', dark: false, sleepFrom: 2 },
+      { toast: 'Slept \u201cQ1 budget \u2013 Sheets\u201d to stay under 6 GB.', badge: '5.8 GB', addr: 'docs.google.com/document/d/\u2026', dark: false, sleepFrom: 2 },
+      { toast: 'Refreshed. Freed 3.7 GB.', badge: '4.1 GB tab', addr: 'youtube.com/watch?v=\u2026', dark: true, sleepFrom: 3, ask: true },
+      { toast: 'facebook.com grew to 2.3 GB in the background, so it\u2019s asleep now.', badge: '3.9 GB', addr: 'docs.google.com/document/d/\u2026', dark: false, sleepFrom: 3 },
+      { toast: 'You keep waking mail.google.com, so it stays awake from now on.', badge: '5.1 GB', addr: 'notion.so/roadmap', dark: false, sleepFrom: 3 }
+    ][i];
+    const titles = ['Inbox \u2013 Gmail', 'Project plan \u2013 Docs', 'Lofi mix \u2013 YouTube', 'Feed \u2013 Facebook', 'Q1 budget \u2013 Sheets', 'Sprint board \u2013 Jira'];
+    const active = m.dark ? 2 : (i === 4 ? 0 : 1);
+    const tabs = titles.map((t, k) => {
+      const asleep = k >= m.sleepFrom && k !== active;
+      return { title: t, asleep, bg: k === active ? '#FFFFFF' : 'transparent', fg: asleep ? '#8A93A3' : (k === active ? '#15181E' : '#4A5261'), style: asleep ? 'italic' : 'normal' };
+    });
+    const asking = !!m.ask && !this.state.acted;
+    return {
+      tabs,
+      address: m.addr,
+      badge: m.badge,
+      pageBlock: m.dark ? '#2A2F38' : '#FFFFFF',
+      showAsk: asking,
+      showToast: !asking && this.state.acted !== 'notnow' || this.state.undone,
+      toast: this.state.undone ? 'Undone.' : m.toast,
+      canUndo: !this.state.undone && !m.ask,
+      undo: () => this.setState({ undone: true }),
+      refresh: () => this.setState({ acted: true }),
+      notNow: () => this.setState({ acted: 'notnow' }),
+      next: () => go(i + 1),
+      nextLabel: 'Prototype: next moment (' + (i + 1) + ' of 5) \u2192'
+    };
+  }
+}
+</script>
+</body>
+</html>

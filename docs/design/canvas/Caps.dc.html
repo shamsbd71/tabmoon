@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Memory caps by site type</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D4FD8}a:hover{color:#163FAD}
+</style>
+</helmet>
+<div style="width: 1200px; height: 760px; box-sizing: border-box; padding: 36px 56px; font-family: Inter, system-ui, sans-serif; color: #15181E; background: #F6F7F9; display: flex; flex-direction: column; gap: 18px">
+  <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #4A5261">
+        <svg width="22" height="22" viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="2" y="5" width="22" height="17" rx="4" stroke="#1D4FD8" stroke-width="2"></rect><path d="M2 10h22" stroke="#1D4FD8" stroke-width="2"></path><path d="M16 13.5a3.5 3.5 0 1 0 2.6 5.8 3 3 0 0 1-2.6-5.8Z" fill="#1D4FD8"></path></svg>
+        Tabrest · Settings
+      </div>
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; line-height: 1.15; font-weight: 700">How much memory should one tab take?</h1>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A5261">A video or social tab rarely needs more than 1 GB. When one goes over its cap, we step in.</p>
+    </div>
+    <a href="CleanList.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; background: #1D4FD8; color: #FFFFFF; font-weight: 600; font-size: 15px; text-decoration: none; flex-shrink: 0">Clean tab memory now</a>
+  </div>
+
+  <div style="background: #FFFFFF; border: 1px solid #E2E5EA; border-radius: 14px; overflow: hidden">
+    <div style="display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) 130px 230px; gap: 16px; padding: 10px 20px; font-size: 12px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: #4A5261; border-bottom: 1px solid #EEF0F3">
+      <span>Type</span><span>Sites (from your tabs)</span><span>Cap per tab</span><span>When a tab goes over</span>
+    </div>
+    <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+      <div style="display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) 130px 230px; gap: 16px; align-items: center; padding: 8px 20px; border-bottom: 1px solid #EEF0F3">
+        <b style="font-size: 15px">{{r.type}}</b>
+        <span style="font-size: 13px; color: #4A5261; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.sites}}</span>
+        <select aria-label="{{r.capAria}}" value="{{r.cap}}" onChange="{{r.setCap}}" style="min-height: 40px; border-radius: 8px; border: 1px solid #C9CED6; padding: 0 10px; font: 14px Inter, sans-serif; background: #FFFFFF; color: #15181E">
+          <option value="0.5">500 MB</option>
+          <option value="1">1 GB</option>
+          <option value="1.5">1.5 GB</option>
+          <option value="2">2 GB</option>
+          <option value="3">3 GB</option>
+          <option value="0">No cap</option>
+        </select>
+        <select aria-label="{{r.actAria}}" value="{{r.act}}" onChange="{{r.setAct}}" style="min-height: 40px; border-radius: 8px; border: 1px solid #C9CED6; padding: 0 10px; font: 14px Inter, sans-serif; background: #FFFFFF; color: #15181E">
+          <option value="ask">Ask me (overlay)</option>
+          <option value="refresh">Refresh it by itself</option>
+          <option value="sleep">Sleep it by itself</option>
+          <option value="warn">Only show a badge</option>
+        </select>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+    <div style="background: #FFFFFF; border: 1px solid #E2E5EA; border-radius: 14px; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px">
+      <b style="font-size: 15px">The overlay never shows</b>
+      <sc-for list="{{rules}}" as="u" hint-placeholder-count="3">
+        <label style="display: flex; gap: 10px; align-items: center; font-size: 14px; color: #15181E; cursor: pointer">
+          <input type="checkbox" checked="{{u.on}}" onChange="{{u.flip}}" style="width: 18px; height: 18px; margin: 0; accent-color: #1D4FD8">
+          {{u.text}}
+        </label>
+      </sc-for>
+    </div>
+    <div style="background: #FFFFFF; border: 1px solid #E2E5EA; border-radius: 14px; padding: 16px 20px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.5; color: #4A5261">
+      <b style="font-size: 15px; color: #15181E">How a site gets its type</b>
+      <span>A built-in list of common sites, kept inside the extension. Nothing is looked up online.</span>
+      <span>Move any site to another type from its row, or from the toolbar popup.</span>
+      <span>"Not now" on the overlay snoozes that tab until tomorrow.</span>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":760}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      cap: { ent: '1', soc: '1', news: '0.5', shop: '0.5', work: '3', other: '1.5' },
+      act: { ent: 'ask', soc: 'ask', news: 'refresh', shop: 'sleep', work: 'warn', other: 'ask' },
+      rules: { call: true, type: true, full: true }
+    };
+  }
+  renderVals() {
+    const defs = [
+      { id: 'ent', type: 'Entertainment', sites: 'youtube.com, netflix.com, twitch.tv, spotify.com' },
+      { id: 'soc', type: 'Social', sites: 'facebook.com, instagram.com, x.com, tiktok.com, reddit.com' },
+      { id: 'news', type: 'News and reading', sites: 'medium.com, prothomalo.com, bbc.com' },
+      { id: 'shop', type: 'Shopping', sites: 'daraz.com.bd, aliexpress.com, amazon.com' },
+      { id: 'work', type: 'Work tools', sites: 'figma.com, docs.google.com, notion.so, github.com' },
+      { id: 'other', type: 'Everything else', sites: 'any site not in a type above' }
+    ];
+    const C = this.state.cap, A = this.state.act, R = this.state.rules;
+    const rows = defs.map((d) => ({
+      ...d,
+      cap: C[d.id], act: A[d.id],
+      capAria: 'Cap per tab for ' + d.type,
+      actAria: 'What happens when a ' + d.type + ' tab goes over',
+      setCap: (e) => this.setState({ cap: { ...C, [d.id]: e.target.value } }),
+      setAct: (e) => this.setState({ act: { ...A, [d.id]: e.target.value } })
+    }));
+    const rules = [
+      { id: 'call', text: 'During a call or screen share' },
+      { id: 'type', text: 'While you are typing on the page' },
+      { id: 'full', text: 'In full-screen video (it waits until you pause)' }
+    ].map((u) => ({ ...u, on: !!R[u.id], flip: () => this.setState({ rules: { ...R, [u.id]: !R[u.id] } }) }));
+    return { rows, rules };
+  }
+}
+</script>
+</body>
+</html>

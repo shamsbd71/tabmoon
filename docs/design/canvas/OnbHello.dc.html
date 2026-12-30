@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Onboarding: hello</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D4FD8}a:hover{color:#163FAD}
+a:focus-visible,button:focus-visible{outline:3px solid #1D4FD8;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 480px; height: 800px; box-sizing: border-box; background: #EEF2FB; font-family: Inter, system-ui, sans-serif; color: #15181E; display: flex; flex-direction: column; padding: 28px 28px 32px">
+  <div style="display: flex; align-items: center; gap: 10px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px">
+    <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="8" width="26" height="19" rx="4" fill="#1D4FD8"></rect><path d="M7 8V6.5A2.5 2.5 0 0 1 9.5 4h6A2.5 2.5 0 0 1 18 6.5V8" fill="#1D4FD8"></path><path d="M19.5 13.2a4.6 4.6 0 1 0 3.3 7.6 5.3 5.3 0 0 1-3.3-7.6z" fill="#FFFFFF"></path></svg>
+    Tabrest
+  </div>
+
+  <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 28px">
+    <div style="display: flex; flex-direction: column; gap: 10px" aria-hidden="true">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+        <div style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; border-radius: 12px; background: {{t.bg}}; margin-left: {{t.indent}}; box-shadow: 0 1px 2px rgba(20,24,30,0.06); font-size: 14px; color: {{t.fg}}; font-style: {{t.style}}">
+          <span style="width: 18px; height: 18px; border-radius: 9px; background: {{t.dot}}; flex-shrink: 0"></span>
+          <span style="flex: 1">{{t.name}}</span>
+          <span style="font-size: 13px">{{t.mark}}</span>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px; line-height: 1.1; font-weight: 700; letter-spacing: -0.4px">Keep every tab.<br>Keep your browser fast.</h1>
+      <p style="margin: 0; font-size: 17px; line-height: 1.5; color: #4A5261">3 quick taps. About 20 seconds.</p>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 14px; align-items: center">
+    <a href="OnbGoal.dc.html" style="width: 100%; min-height: 56px; border-radius: 16px; background: #1D4FD8; color: #FFFFFF; font-weight: 600; font-size: 17px; text-decoration: none; display: flex; align-items: center; justify-content: center">Let's go</a>
+    <span style="font-size: 13px; color: #4A5261">Free · open source · nothing leaves this computer</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":480,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const awake = { bg: '#FFFFFF', fg: '#15181E', style: 'normal', mark: '' };
+    const asleep = { bg: '#E4E8F1', fg: '#6B7280', style: 'italic', mark: '\u263D asleep' };
+    return {
+      tabs: [
+        { ...awake, name: 'Inbox \u2013 Gmail', dot: '#D93025', indent: '0px' },
+        { ...asleep, name: 'Trip ideas \u2013 Notion', dot: '#9AA1AD', indent: '24px' },
+        { ...asleep, name: 'Q1 budget \u2013 Sheets', dot: '#9AA1AD', indent: '48px' },
+        { ...awake, name: 'Design review \u2013 Figma', dot: '#A259FF', indent: '24px' },
+        { ...asleep, name: '+ 210 more, all kept', dot: '#9AA1AD', indent: '0px', mark: '' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

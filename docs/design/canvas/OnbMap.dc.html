@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Onboarding: overview</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D4FD8}a:hover{color:#163FAD}
+.t{border-collapse:collapse;width:100%;font-size:15px}
+.t th{text-align:left;font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#4A5261;padding:0 16px 10px 0;border-bottom:1px solid #D3DAE8}
+.t td{padding:12px 16px 12px 0;border-bottom:1px solid #E2E5EA;vertical-align:top;line-height:1.4}
+.t td:first-child{font-weight:600}
+</style>
+</helmet>
+<div style="width: 1200px; height: 560px; box-sizing: border-box; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; color: #15181E; padding: 44px 48px; display: flex; flex-direction: column; gap: 24px">
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 34px; line-height: 1.15; font-weight: 700">Yes, a short one: 3 taps, about 20 seconds.</h1>
+    <p style="margin: 0; font-size: 17px; color: #4A5261">One question per screen. An answer is already picked, so Continue always works. Skip uses the picked answers.</p>
+  </div>
+
+  <table class="t">
+    <thead><tr><th style="width: 30%">Screen</th><th style="width: 44%">What it sets</th><th>Already picked</th></tr></thead>
+    <tbody>
+      <tr><td><a href="OnbGoal.dc.html">What matters most to you?</a></td><td>How much memory the browser may use: 4, 6 or 8 GB</td><td>A bit of both (6 GB)</td></tr>
+      <tr><td><a href="OnbAwake.dc.html">Which sites should never sleep?</a></td><td>Sites that always stay awake, picked from open tabs</td><td>Sites that play sound or get messages</td></tr>
+      <tr><td><a href="OnbHeavy.dc.html">A YouTube tab is using 4 GB…</a></td><td>Ask with a small card, or fix it with Undo</td><td>Ask me</td></tr>
+      <tr><td><a href="OnbReady.dc.html">You're set</a></td><td>Sleep the 61 unused tabs now, or later</td><td>Nothing happens until they tap</td></tr>
+    </tbody>
+  </table>
+
+  <p style="margin: 0; font-size: 15px; color: #4A5261">Not asked: backups (always on), the helper app (a link in the popup later), memory caps per site type (built in).</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":560}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

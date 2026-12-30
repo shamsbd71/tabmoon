@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>You're set</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D4FD8}a:hover{color:#163FAD}
+</style>
+</helmet>
+<div style="width: 1200px; height: 760px; box-sizing: border-box; background: #F6F7F9; font-family: Inter, system-ui, sans-serif; color: #15181E; display: flex; align-items: center; justify-content: center">
+  <div style="width: 560px; background: #FFFFFF; border: 1px solid #E2E5EA; border-radius: 20px; padding: 48px; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center">
+    <span style="width: 64px; height: 64px; border-radius: 32px; background: #E3F4EA; display: flex; align-items: center; justify-content: center">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#17703F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+    </span>
+    <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 34px; line-height: 1.15; font-weight: 700; letter-spacing: -0.3px">You're set. All 214 tabs are saved.</h1>
+    <p style="margin: 0; font-size: 17px; line-height: 1.5; color: #4A5261">Tabs you haven't used for a while will sleep. They stay in your tab bar. Click one to wake it.</p>
+    <a href="SimpleBrowser.dc.html" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; min-width: 200px; padding: 0 28px; border-radius: 12px; background: #1D4FD8; color: #FFFFFF; font-weight: 600; font-size: 17px; text-decoration: none; margin-top: 8px">Got it</a>
+    <span style="font-size: 13px; color: #4A5261">Free · open source · nothing leaves this computer</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

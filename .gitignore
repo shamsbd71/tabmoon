@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build output and store packages
+dist/
+build/
+*.zip
+*.crx
+*.pem
+
+# Logs and caches
+*.log
+.cache/
+coverage/
+
+# Environment and secrets
+.env
+.env.*
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json

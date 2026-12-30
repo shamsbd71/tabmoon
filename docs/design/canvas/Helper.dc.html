@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Exact numbers (optional)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D4FD8}a:hover{color:#163FAD}
+</style>
+</helmet>
+<div style="width: 1200px; height: 760px; display: flex; font-family: Inter, system-ui, sans-serif; color: #15181E; background: #FFFFFF">
+  <div style="width: 280px; flex-shrink: 0; box-sizing: border-box; padding: 36px 28px; background: #F6F7F9; border-right: 1px solid #E2E5EA; display: flex; flex-direction: column; gap: 36px">
+    <div style="display: flex; align-items: center; gap: 10px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">
+      <svg width="28" height="28" viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="2" y="5" width="22" height="17" rx="4" stroke="#1D4FD8" stroke-width="2"></rect><path d="M2 10h22" stroke="#1D4FD8" stroke-width="2"></path><path d="M16 13.5a3.5 3.5 0 1 0 2.6 5.8 3 3 0 0 1-2.6-5.8Z" fill="#1D4FD8"></path></svg>
+      Tabrest
+    </div>
+    <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 15px">
+      <li style="padding: 10px 12px; color: #4A5261">✓ Welcome</li>
+      <li style="padding: 10px 12px; color: #4A5261">✓ Backup first</li>
+      <li style="padding: 10px 12px; color: #4A5261">✓ Set your limit</li>
+      <li style="padding: 10px 12px; color: #4A5261">✓ Protect tabs</li>
+      <li style="padding: 10px 12px; border-radius: 8px; background: #FDF0E1; color: #9A4A06; font-weight: 600">5 · Exact numbers <span style="font-size: 12px">(optional)</span></li>
+      <li style="padding: 10px 12px; color: #4A5261">6 · First scan</li>
+    </ol>
+    <div style="margin-top: auto; font-size: 13px; line-height: 1.5; color: #4A5261">Free and open source on every Chromium browser.</div>
+  </div>
+
+  <div style="flex: 1; box-sizing: border-box; padding: 44px 56px; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; line-height: 1.15; font-weight: 700; letter-spacing: -0.3px">Want exact memory numbers?</h1>
+      <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #4A5261">Browsers don't let extensions see real memory use. A small helper app can read it for us. It's optional: without it, we show close estimates.</p>
+    </div>
+
+    <div style="display: flex; gap: 24px; flex: 1; min-height: 0">
+      <div style="flex: 1.25; display: flex; flex-direction: column; gap: 14px; min-width: 0">
+        <div role="tablist" aria-label="Your system" style="display: flex; gap: 6px; padding: 4px; background: #F6F7F9; border-radius: 12px">
+          <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+            <button type="button" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="flex: 1; min-height: 44px; border: 0; border-radius: 9px; background: {{t.bg}}; color: {{t.fg}}; font: 600 14px Inter, sans-serif; cursor: pointer; box-shadow: {{t.shadow}}">{{t.label}}</button>
+          </sc-for>
+        </div>
+        <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+          <sc-for list="{{steps}}" as="s" hint-placeholder-count="3">
+            <li style="display: flex; gap: 14px; padding: 10px 16px; border: 1px solid #E2E5EA; border-radius: 12px">
+              <span style="width: 28px; height: 28px; border-radius: 14px; background: #FDF0E1; color: #9A4A06; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0">{{s.n}}</span>
+              <span style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+                <b style="font-size: 15px">{{s.title}}</b>
+                <span style="font-size: 14px; line-height: 1.45; color: #4A5261">{{s.text}}</span>
+                <sc-if value="{{s.hasAsk}}" hint-placeholder-val="{{ true }}">
+                  <span style="margin-top: 4px; font-size: 13px; line-height: 1.4; padding: 8px 10px; border-radius: 8px; background: #F6F7F9; color: #15181E; font-style: italic">{{s.ask}}</span>
+                </sc-if>
+              </span>
+            </li>
+          </sc-for>
+        </ol>
+      </div>
+
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 14px; min-width: 0">
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+          <div style="border: 1px solid #E2E5EA; border-radius: 12px; padding: 14px">
+            <div style="font-size: 13px; color: #4A5261">Without helper</div>
+            <div style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; margin: 4px 0">≈ 6.8 GB</div>
+            <div style="font-size: 13px; line-height: 1.4; color: #4A5261">Estimate from each page. Often lower than real.</div>
+          </div>
+          <div style="border: 1px solid #1D4FD8; background: #F3F6FE; border-radius: 12px; padding: 14px">
+            <div style="font-size: 13px; color: #163FAD">With helper</div>
+            <div style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; margin: 4px 0; color: #163FAD">9.4 GB</div>
+            <div style="font-size: 13px; line-height: 1.4; color: #4A5261">The real number, same as your system's monitor.</div>
+          </div>
+        </div>
+        <div style="background: #F6F7F9; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.45">
+          <b>The helper can only</b>
+          <span style="color: #4A5261">read how much memory your browser uses. Nothing else.</span>
+          <b style="margin-top: 4px">It cannot</b>
+          <span style="color: #4A5261">go online, read your files, or see what's in your tabs.</span>
+          <b style="margin-top: 4px">Remove it any time</b>
+          <span style="color: #4A5261">from Settings, or your system's uninstall. The code is public.</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+      <a href="Protect.dc.html" style="font-size: 15px; font-weight: 600; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">Back</a>
+      <div style="display: flex; gap: 12px; align-items: center">
+        <a href="FirstScan.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 10px; border: 1px solid #C9CED6; color: #15181E; font-weight: 600; font-size: 15px; text-decoration: none">Skip, use estimates</a>
+        <a href="FirstScan.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 10px; background: #1D4FD8; color: #FFFFFF; font-weight: 600; font-size: 16px; text-decoration: none">{{cta}}</a>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":760}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { os: 'mac' }; }
+  renderVals() {
+    const allow = { n: 1, title: 'Allow in your browser', text: 'Your browser asks once if the extension may talk to an app on this computer.', hasAsk: true, ask: '"Tabrest wants to: Communicate with cooperating native applications"  →  Allow' };
+    const plans = {
+      mac: { cta: 'Get helper for macOS', steps: [allow,
+        { n: 2, title: 'Download and open Tabrest Helper.pkg', text: '2 MB, signed and checked by Apple. It installs for your user only.', hasAsk: true, ask: 'macOS: "Tabrest Helper was downloaded from the internet. Are you sure you want to open it?"  →  Open' },
+        { n: 3, title: 'Done', text: 'This page notices the helper by itself and switches to exact numbers.', hasAsk: false, ask: '' }] },
+      win: { cta: 'Get helper for Windows', steps: [allow,
+        { n: 2, title: 'Download and run TabrestHelper-Setup.exe', text: '3 MB, signed. Works on Windows 10 and 11.', hasAsk: true, ask: 'Windows: "Do you want to allow this app to make changes?" Publisher: Tabrest  →  Yes' },
+        { n: 3, title: 'Done', text: 'This page notices the helper by itself and switches to exact numbers.', hasAsk: false, ask: '' }] },
+      linux: { cta: 'Get helper for Linux', steps: [allow,
+        { n: 2, title: 'Install the .deb or .rpm package', text: 'Or the one-line script for other systems. Each file has a checksum you can verify.', hasAsk: true, ask: 'Your system asks for your password to install the package  →  enter it' },
+        { n: 3, title: 'Done', text: 'This page notices the helper by itself and switches to exact numbers.', hasAsk: false, ask: '' }] }
+    };
+    const labels = { mac: 'macOS (this computer)', win: 'Windows', linux: 'Linux' };
+    const tabs = Object.keys(labels).map((k) => {
+      const on = k === this.state.os;
+      return { label: labels[k], sel: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#15181E' : '#4A5261', shadow: on ? '0 1px 3px rgba(20,24,30,0.15)' : 'none', pick: () => this.setState({ os: k }) };
+    });
+    const plan = plans[this.state.os];
+    return { tabs, steps: plan.steps, cta: plan.cta };
+  }
+}
+</script>
+</body>
+</html>

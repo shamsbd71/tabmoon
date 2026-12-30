@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Onboarding: what matters most</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D4FD8}a:hover{color:#163FAD}
+a:focus-visible,button:focus-visible{outline:3px solid #1D4FD8;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 480px; height: 800px; box-sizing: border-box; background: #EEF2FB; font-family: Inter, system-ui, sans-serif; color: #15181E; display: flex; flex-direction: column; padding: 12px 28px 32px">
+  <div style="display: flex; align-items: center; gap: 14px; margin: 0 -10px">
+    <a href="OnbHello.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #15181E; flex-shrink: 0">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <div role="progressbar" aria-label="Question 1 of 3" aria-valuemin="0" aria-valuemax="3" aria-valuenow="1" style="flex: 1; display: flex; gap: 6px">
+      <span style="flex: 1; height: 6px; border-radius: 3px; background: #1D4FD8"></span>
+      <span style="flex: 1; height: 6px; border-radius: 3px; background: #D3DAE8"></span>
+      <span style="flex: 1; height: 6px; border-radius: 3px; background: #D3DAE8"></span>
+    </div>
+    <a href="OnbReady.dc.html" style="min-height: 44px; padding: 0 10px; display: inline-flex; align-items: center; font-size: 15px; font-weight: 600; color: #4A5261; text-decoration: none">Skip</a>
+  </div>
+
+  <div style="margin-top: 36px; display: flex; flex-direction: column; gap: 10px">
+    <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; line-height: 1.12; font-weight: 700; letter-spacing: -0.3px">What matters most to you?</h1>
+    <p style="margin: 0; font-size: 16px; color: #4A5261">Your Mac has 16 GB of memory.</p>
+  </div>
+
+  <div role="radiogroup" aria-label="What matters most" style="margin-top: 28px; display: flex; flex-direction: column; gap: 12px">
+    <sc-for list="{{opts}}" as="o" hint-placeholder-count="3">
+      <button type="button" role="radio" aria-checked="{{o.sel}}" onClick="{{o.pick}}" style="display: flex; align-items: center; gap: 14px; text-align: left; padding: 16px; min-height: 84px; border-radius: 16px; border: 2px solid {{o.border}}; background: {{o.bg}}; cursor: pointer; font: inherit; color: inherit; box-shadow: 0 1px 2px rgba(20,24,30,0.06)">
+        <span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 24px; background: {{o.tint}}; display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0">{{o.icon}}</span>
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 3px">
+          <span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+            <b style="font-size: 17px">{{o.title}}</b>
+            <sc-if value="{{o.rec}}" hint-placeholder-val="{{ false }}">
+              <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #17703F; background: #E3F4EA; border-radius: 6px; padding: 3px 7px">Recommended</span>
+            </sc-if>
+          </span>
+          <span style="font-size: 14px; line-height: 1.4; color: #4A5261">{{o.sub}}</span>
+        </span>
+        <span aria-hidden="true" style="width: 24px; height: 24px; border-radius: 12px; border: 2px solid {{o.ring}}; box-sizing: border-box; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+          <span style="width: 12px; height: 12px; border-radius: 6px; background: {{o.dot}}"></span>
+        </span>
+      </button>
+    </sc-for>
+  </div>
+
+  <a href="OnbAwake.dc.html" style="margin-top: auto; width: 100%; min-height: 56px; border-radius: 16px; background: #1D4FD8; color: #FFFFFF; font-weight: 600; font-size: 17px; text-decoration: none; display: flex; align-items: center; justify-content: center">Continue</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":480,"height":800}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { pick: 'both' }; }
+  renderVals() {
+    const data = [
+      { id: 'fast', icon: '\u26A1', tint: '#FFF1DC', title: 'A fast computer', sub: 'Tabs sleep sooner. Browser stays under 4 GB.' },
+      { id: 'both', icon: '\u2696\uFE0F', tint: '#E3EBFF', title: 'A bit of both', sub: 'Browser stays under 6 GB.', rec: true },
+      { id: 'ready', icon: '\uD83D\uDDC2\uFE0F', tint: '#E3F4EA', title: 'Tabs ready to use', sub: 'Fewer reloads. Browser stays under 8 GB.' }
+    ];
+    const p = this.state.pick;
+    return {
+      opts: data.map((d) => {
+        const on = d.id === p;
+        return {
+          ...d,
+          rec: !!d.rec,
+          sel: on ? 'true' : 'false',
+          border: on ? '#1D4FD8' : '#FFFFFF',
+          bg: on ? '#F5F8FF' : '#FFFFFF',
+          ring: on ? '#1D4FD8' : '#B9C1CF',
+          dot: on ? '#1D4FD8' : 'transparent',
+          pick: () => this.setState({ pick: d.id })
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

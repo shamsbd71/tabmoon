@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Toolbar popup</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D4FD8}a:hover{color:#163FAD}
+</style>
+</helmet>
+<div style="width: 380px; height: 640px; box-sizing: border-box; font-family: Inter, system-ui, sans-serif; color: #15181E; background: #FFFFFF; display: flex; flex-direction: column; border: 1px solid #E2E5EA; border-radius: 12px; overflow: hidden">
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 14px 12px 16px; border-bottom: 1px solid #EEF0F3">
+    <h1 style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px">
+      <svg width="22" height="22" viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="2" y="5" width="22" height="17" rx="4" stroke="#1D4FD8" stroke-width="2"></rect><path d="M2 10h22" stroke="#1D4FD8" stroke-width="2"></path><path d="M16 13.5a3.5 3.5 0 1 0 2.6 5.8 3 3 0 0 1-2.6-5.8Z" fill="#1D4FD8"></path></svg>
+      Tabrest
+    </h1>
+    <button type="button" aria-label="Settings" style="width: 44px; height: 44px; border: 0; background: transparent; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A5261" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"></path></svg>
+    </button>
+  </div>
+
+  <div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid #EEF0F3">
+    <div style="display: flex; align-items: baseline; justify-content: space-between">
+      <span><b style="font-family: 'Space Grotesk', sans-serif; font-size: 28px">{{usedLabel}}</b> <span style="font-size: 14px; color: #4A5261">of 6 GB</span></span>
+      <span style="font-size: 12px; font-weight: 600; color: #17703F; background: #E3F4EA; padding: 4px 8px; border-radius: 999px">Exact · helper on</span>
+    </div>
+    <div style="height: 10px; border-radius: 5px; background: #EEF0F3; overflow: hidden" role="img" aria-label="{{barLabel}}">
+      <div style="height: 100%; width: {{usedPct}}; background: #1D4FD8; border-radius: 5px"></div>
+    </div>
+    <div style="display: flex; justify-content: space-between; font-size: 13px; color: #4A5261">
+      <span>{{awake}} awake · {{asleep}} sleeping</span>
+      <span>Backup 2 min ago</span>
+    </div>
+  </div>
+
+  <div style="padding: 12px 16px 6px; display: flex; justify-content: space-between; align-items: center">
+    <h2 style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: #4A5261">Heaviest tabs</h2>
+    <button type="button" style="min-height: 32px; border: 0; background: transparent; padding: 0; font: 600 13px Inter, sans-serif; color: #1D4FD8; cursor: pointer">By site</button>
+  </div>
+
+  <ul style="list-style: none; margin: 0; padding: 0 8px; display: flex; flex-direction: column; flex: 1; overflow: hidden">
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="6">
+      <li style="display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 8px; opacity: {{t.opacity}}">
+        <span style="width: 22px; height: 22px; border-radius: 6px; background: {{t.color}}; color: #FFFFFF; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0">{{t.letter}}</span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+          <span style="font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.title}}</span>
+          <span style="font-size: 12px; color: #4A5261">{{t.mem}} · {{t.note}}</span>
+        </span>
+        <sc-if value="{{t.canSleep}}" hint-placeholder-val="{{ true }}">
+          <button type="button" onClick="{{t.sleep}}" aria-label="{{t.aria}}" style="min-height: 36px; min-width: 64px; padding: 0 10px; border-radius: 8px; border: 1px solid #C9CED6; background: #FFFFFF; font: 600 13px Inter, sans-serif; color: #15181E; cursor: pointer">Sleep</button>
+        </sc-if>
+        <sc-if value="{{t.badge}}" hint-placeholder-val="{{ false }}">
+          <span style="font-size: 12px; color: #4A5261; padding: 0 6px; white-space: nowrap">{{t.badge}}</span>
+        </sc-if>
+      </li>
+    </sc-for>
+  </ul>
+
+  <div style="padding: 12px 16px 14px; border-top: 1px solid #EEF0F3; display: flex; flex-direction: column; gap: 10px">
+    <button type="button" style="min-height: 44px; border-radius: 10px; border: 0; background: #1D4FD8; color: #FFFFFF; font: 600 14px Inter, sans-serif; cursor: pointer">Sleep tabs unused for 2+ days (8)</button>
+    <div style="display: flex; justify-content: space-between; font-size: 13px">
+      <a href="Backups.dc.html" style="font-weight: 600; text-decoration: none; min-height: 32px; display: inline-flex; align-items: center">Backups</a>
+      <a href="CleanList.dc.html" style="font-weight: 600; text-decoration: none; min-height: 32px; display: inline-flex; align-items: center; color: #9A4A06">Clean tab memory (4)</a>
+      <a href="Warning.dc.html" style="font-weight: 600; text-decoration: none; min-height: 32px; display: inline-flex; align-items: center; color: #9A4A06">Near limit →</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":380,"height":640}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { slept: {} }; }
+  renderVals() {
+    const list = [
+      { id: 'fig', title: 'Figma – Onboarding v3', gb: 1.1, note: 'in use now', badge: 'Protected', letter: 'F', color: '#7A3FD1' },
+      { id: 'sheet', title: 'Q1 budget – Google Sheets', gb: 0.52, note: 'used 3 h ago', letter: 'S', color: '#17703F' },
+      { id: 'yt', title: 'Lofi beats – YouTube', gb: 0.64, note: 'playing', badge: 'Playing', letter: 'Y', color: '#C4271F' },
+      { id: 'mail', title: 'Inbox (12) – Gmail', gb: 0.41, note: 'protected site', badge: 'Protected', letter: 'M', color: '#1D4FD8' },
+      { id: 'jira', title: 'Sprint board – Jira', gb: 0.36, note: 'used 5 h ago', letter: 'J', color: '#0B5CAD' },
+      { id: 'so', title: 'How to debounce in JS – Stack Overflow', gb: 0.21, note: 'used yesterday', letter: 'S', color: '#B8580A' }
+    ];
+    const slept = this.state.slept;
+    let freed = 0, n = 0;
+    const tabs = list.map((t) => {
+      const asleep = !!slept[t.id];
+      if (asleep) { freed += t.gb; n += 1; }
+      const mem = t.gb >= 1 ? t.gb.toFixed(1) + ' GB' : Math.round(t.gb * 1000) + ' MB';
+      return {
+        ...t,
+        mem: asleep ? 'sleeping' : mem,
+        note: asleep ? 'click the tab to wake it' : t.note,
+        canSleep: !t.badge && !asleep,
+        badge: asleep ? 'Asleep' : (t.badge || ''),
+        opacity: asleep ? 0.6 : 1,
+        aria: 'Sleep ' + t.title,
+        sleep: () => this.setState({ slept: { ...slept, [t.id]: true } })
+      };
+    });
+    const used = Math.round((5.2 - freed) * 10) / 10;
+    return {
+      tabs,
+      usedLabel: used.toFixed(1) + ' GB',
+      usedPct: (used / 6 * 100) + '%',
+      barLabel: used.toFixed(1) + ' GB used of a 6 GB limit',
+      awake: 153 - n,
+      asleep: 61 + n
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Onboarding: sites that never sleep</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D4FD8}a:hover{color:#163FAD}
+a:focus-visible,button:focus-visible{outline:3px solid #1D4FD8;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 480px; height: 800px; box-sizing: border-box; background: #EEF2FB; font-family: Inter, system-ui, sans-serif; color: #15181E; display: flex; flex-direction: column; padding: 12px 28px 32px">
+  <div style="display: flex; align-items: center; gap: 14px; margin: 0 -10px">
+    <a href="OnbGoal.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #15181E; flex-shrink: 0">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <div role="progressbar" aria-label="Question 2 of 3" aria-valuemin="0" aria-valuemax="3" aria-valuenow="2" style="flex: 1; display: flex; gap: 6px">
+      <span style="flex: 1; height: 6px; border-radius: 3px; background: #1D4FD8"></span>
+      <span style="flex: 1; height: 6px; border-radius: 3px; background: #1D4FD8"></span>
+      <span style="flex: 1; height: 6px; border-radius: 3px; background: #D3DAE8"></span>
+    </div>
+    <a href="OnbReady.dc.html" style="min-height: 44px; padding: 0 10px; display: inline-flex; align-items: center; font-size: 15px; font-weight: 600; color: #4A5261; text-decoration: none">Skip</a>
+  </div>
+
+  <div style="margin-top: 36px; display: flex; flex-direction: column; gap: 10px">
+    <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; line-height: 1.12; font-weight: 700; letter-spacing: -0.3px">Which sites should never sleep?</h1>
+    <p style="margin: 0; font-size: 16px; line-height: 1.45; color: #4A5261">From your open tabs. We picked the ones that play sound or get messages.</p>
+  </div>
+
+  <div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px">
+    <sc-for list="{{chips}}" as="c" hint-placeholder-count="12">
+      <button type="button" role="checkbox" aria-checked="{{c.sel}}" onClick="{{c.toggle}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px 0 8px; border-radius: 24px; border: 2px solid {{c.border}}; background: {{c.bg}}; cursor: pointer; font: 600 15px Inter, sans-serif; color: #15181E; box-shadow: 0 1px 2px rgba(20,24,30,0.06)">
+        <span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 14px; background: {{c.color}}; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{c.letter}}</span>
+        {{c.name}}
+        <span aria-hidden="true" style="width: 18px; font-size: 15px; color: #1D4FD8">{{c.mark}}</span>
+      </button>
+    </sc-for>
+  </div>
+
+  <a href="OnbHeavy.dc.html" style="margin-top: auto; width: 100%; min-height: 56px; border-radius: 16px; background: #1D4FD8; color: #FFFFFF; font-weight: 600; font-size: 17px; text-decoration: none; display: flex; align-items: center; justify-content: center">{{cta}}</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":480,"height":800}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { on: { gmail: true, slack: true, meet: true, spotify: true } }; }
+  renderVals() {
+    const sites = [
+      ['gmail', 'Gmail', '#D93025'], ['slack', 'Slack', '#4A154B'], ['meet', 'Google Meet', '#00832D'],
+      ['spotify', 'Spotify', '#1DB954'], ['whatsapp', 'WhatsApp', '#128C7E'], ['calendar', 'Calendar', '#1A73E8'],
+      ['notion', 'Notion', '#15181E'], ['figma', 'Figma', '#A259FF'], ['jira', 'Jira', '#0052CC'],
+      ['chatgpt', 'ChatGPT', '#10A37F'], ['discord', 'Discord', '#5865F2'], ['trello', 'Trello', '#0079BF']
+    ];
+    const on = this.state.on;
+    const n = sites.filter(([id]) => on[id]).length;
+    return {
+      chips: sites.map(([id, name, color]) => {
+        const s = !!on[id];
+        return {
+          name, color, letter: name[0],
+          sel: s ? 'true' : 'false',
+          border: s ? '#1D4FD8' : '#FFFFFF',
+          bg: s ? '#F5F8FF' : '#FFFFFF',
+          mark: s ? '\u2713' : '+',
+          toggle: () => this.setState({ on: { ...on, [id]: !s } })
+        };
+      }),
+      cta: n ? 'Continue \u00b7 ' + n + ' always awake' : 'Continue'
+    };
+  }
+}
+</script>
+</body>
+</html>

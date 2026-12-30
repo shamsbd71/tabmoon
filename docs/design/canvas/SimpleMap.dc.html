@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Simple journey</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D4FD8}a:hover{color:#163FAD}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #E2E5EA;border-radius:14px}
+.t td,.t th{border-bottom:1px solid #EEF0F3}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+</style>
+</helmet>
+<div style="width: 1440px; height: 800px; box-sizing: border-box; padding: 48px 64px; background: #F6F7F9; font-family: Inter, system-ui, sans-serif; color: #15181E; display: flex; flex-direction: column; gap: 24px">
+  <div style="display: flex; gap: 32px; align-items: flex-end">
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 10px">
+      <div style="font-size: 14px; font-weight: 600; color: #4A5261">Tabrest (working name) · simple version</div>
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 44px; line-height: 1.1; font-weight: 700; letter-spacing: -0.5px">It decides. You can undo.</h1>
+      <p style="margin: 0; font-size: 17px; line-height: 1.5; color: #4A5261">Every action is shown in one line with Undo. It never closes a tab by itself.</p>
+    </div>
+    <div style="display: flex; gap: 12px">
+      <div style="width: 220px; background: #FFFFFF; border: 1px solid #E2E5EA; border-radius: 14px; padding: 16px 18px">
+        <div style="font-size: 13px; color: #4A5261">Before (v1)</div>
+        <div style="font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 700; color: #4A5261">14 choices</div>
+        <div style="font-size: 13px; color: #4A5261">8 screens to read</div>
+      </div>
+      <div style="width: 220px; background: #1D4FD8; border-radius: 14px; padding: 16px 18px; color: #FFFFFF">
+        <div style="font-size: 13px; color: #DCE5FB">Now</div>
+        <div style="font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 700">1 tap</div>
+        <div style="font-size: 13px; color: #DCE5FB">at install, then only Undo</div>
+      </div>
+    </div>
+  </div>
+
+  <table class="t" style="width: 100%; background: #FFFFFF; font-size: 14px; line-height: 1.4">
+    <thead>
+      <tr>
+        <th scope="col" style="width: 34%; text-align: left; padding: 12px 20px; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; color: #4A5261; background: #F6F7F9">What v1 asked</th>
+        <th scope="col" style="width: 66%; text-align: left; padding: 12px 20px; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; color: #4A5261; background: #F6F7F9">What the simple version does instead</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row" style="text-align: left; padding: 10px 20px; font-weight: 500; color: #4A5261">Read the welcome and permission text</th><td style="padding: 10px 20px">One screen, one line, one button.</td></tr>
+      <tr><th scope="row" style="text-align: left; padding: 10px 20px; font-weight: 500; color: #4A5261">Turn backups and the daily file on</th><td style="padding: 10px 20px">Always on. Nothing to choose.</td></tr>
+      <tr><th scope="row" style="text-align: left; padding: 10px 20px; font-weight: 500; color: #4A5261">Pick a RAM limit</th><td style="padding: 10px 20px">Set from the computer's RAM (16 GB → 6 GB). Changeable in settings, never asked.</td></tr>
+      <tr><th scope="row" style="text-align: left; padding: 10px 20px; font-weight: 500; color: #4A5261">Warn only, or warn then sleep</th><td style="padding: 10px 20px">Sleeps the heaviest unused tab and says so, with Undo.</td></tr>
+      <tr><th scope="row" style="text-align: left; padding: 10px 20px; font-weight: 500; color: #4A5261">Switch on 5 protection rules</th><td style="padding: 10px 20px">All on: pinned, sound, calls, typing, used in the last 30 min.</td></tr>
+      <tr><th scope="row" style="text-align: left; padding: 10px 20px; font-weight: 500; color: #4A5261">Pick sites that never sleep</th><td style="padding: 10px 20px">Learns it: wake a slept site soon after, twice, and it stays awake from then on.</td></tr>
+      <tr><th scope="row" style="text-align: left; padding: 10px 20px; font-weight: 500; color: #4A5261">Install the helper for exact numbers</th><td style="padding: 10px 20px">Not offered at setup. A small link in the popup; the system asks only if tapped.</td></tr>
+      <tr><th scope="row" style="text-align: left; padding: 10px 20px; font-weight: 500; color: #4A5261">Review the first scan list</th><td style="padding: 10px 20px">Sleeps tabs unused for 2+ days right away. One line says how much it freed.</td></tr>
+      <tr><th scope="row" style="text-align: left; padding: 10px 20px; font-weight: 500; color: #4A5261">Near the limit: wait, sleep now, or pick</th><td style="padding: 10px 20px">No question. It sleeps, then tells you.</td></tr>
+      <tr><th scope="row" style="text-align: left; padding: 10px 20px; font-weight: 500; color: #4A5261">Heavy tab: refresh, sleep, close, snooze, caps</th><td style="padding: 10px 20px">Tab you're looking at: one button, Refresh. Tab in the background: sleeps by itself.</td></tr>
+      <tr><th scope="row" style="text-align: left; padding: 10px 20px; font-weight: 500; color: #4A5261">Clean list: an action per tab</th><td style="padding: 10px 20px">One "Free memory" button picks the best action for each tab.</td></tr>
+      <tr><th scope="row" style="text-align: left; padding: 10px 20px; font-weight: 500; color: #4A5261">Set caps for 6 site types</th><td style="padding: 10px 20px">Built in and not shown. Video and social tabs over 1 GB count as heavy.</td></tr>
+    </tbody>
+  </table>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

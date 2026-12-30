@@ -1,0 +1,18 @@
+name: Feature request
+description: Suggest an idea
+labels: [idea]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does it solve for you?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to happen?
+  - type: textarea
+    id: other
+    attributes:
+      label: Anything else? (other tools you use, screenshots)
