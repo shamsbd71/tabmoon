@@ -18,6 +18,7 @@ First working version, for testing. Not in the stores yet.
 - Backups of every window and tab every 5 minutes, kept 30 days, with search, restore (tabs open asleep), export to a file, and import from a Tabmoon export or a OneTab list.
 - Settings: memory limit (choices from the computer's memory), heavy-tab behaviour, sites that never sleep.
 - Unit tests, a browser walk-through test, a check script and a pack script.
+- Testing guide (TESTING.md), README screenshots and a script to take them again.
 
 ### Changed
 - Working name changed from Tabrest to Tabmoon, because two existing extensions are already called TabRest.
@@ -29,3 +30,6 @@ First working version, for testing. Not in the stores yet.
 - First-run and everyday screen design (onboarding v3, everyday v2).
 - Value proposition, ideal customer, and store listing drafts with screenshot and promo tile designs.
 - Open-source project files: license, privacy, contributing, code of conduct, security, issue templates.
+
+[Unreleased]: https://github.com/shamsbd71/tabmoon/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/shamsbd71/tabmoon/releases/tag/v0.1.0

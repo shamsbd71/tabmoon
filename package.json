@@ -9,7 +9,8 @@
     "test": "node --test test/*.test.js",
     "check": "node scripts/check.mjs",
     "pack": "node scripts/pack.mjs",
-    "e2e": "node test/e2e/browser.mjs"
+    "e2e": "node test/e2e/browser.mjs",
+    "screenshots": "node scripts/screenshots.mjs"
   },
   "engines": {
     "node": ">=20"

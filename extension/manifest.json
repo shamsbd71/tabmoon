@@ -4,6 +4,7 @@
   "short_name": "Tabmoon",
   "version": "0.1.0",
   "description": "Made for hundreds of tabs. Sleeps heavy tabs you aren't using, keeps memory under your limit, and backs up every tab.",
+  "homepage_url": "https://github.com/shamsbd71/tabmoon",
   "minimum_chrome_version": "121",
   "icons": {
     "16": "icons/16.png",

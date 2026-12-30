@@ -4,7 +4,7 @@ Thanks for helping. This project is early: version 0.1.0 works and is being test
 
 ## Ways to help
 
-- **Try it and report problems** with an issue. Say your browser, its version, your operating system, roughly how many tabs you have, and how much memory your computer has.
+- **Try it and report problems** with an issue. [TESTING.md](TESTING.md) shows how to install it by hand and what to check. Say your browser, its version, your operating system, roughly how many tabs you have, and how much memory your computer has.
 - **Suggest ideas** with a feature request issue. Say what problem it solves for you.
 - **Send code** with a pull request.
 
